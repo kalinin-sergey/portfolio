@@ -2,6 +2,9 @@
 <html>
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Sergey Kalinin — Product Designer</title>
 <meta name="description" content="Sergey Kalinin, product designer. Selected case studies in enterprise platforms, design systems and creative tools.">
 <meta name="robots" content="noindex, nofollow">
@@ -276,11 +279,14 @@ class Component extends DCLogic {
     if (fw > 200 && w >= 760) {
       const X = fx0, Y = fy0, W = fw, H = fh;
         const st = 22, cols = Math.floor(W / st), rows = Math.floor(H / st), ox = X + (W - (cols - 1) * st) / 2, oy = Y + (H - (rows - 1) * st) / 2;
-        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) tg.push([ox + c * st, oy + r * st]);
+        const P = [[.22, .5], [.42, .74], [.8, .26]].map(([a, b]) => [X + W * a, Y + H * b]);
+        const dseg = (x, y, [x1, y1], [x2, y2]) => { const vx = x2 - x1, vy = y2 - y1, l = vx * vx + vy * vy, k = Math.max(0, Math.min(1, ((x - x1) * vx + (y - y1) * vy) / l)); return Math.hypot(x - x1 - k * vx, y - y1 - k * vy); };
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const x = ox + c * st, y = oy + r * st; tg.push([x, y, Math.min(dseg(x, y, P[0], P[1]), dseg(x, y, P[1], P[2])) < st * .95]); }
     }
     const free = pts.slice();
-    tg.forEach(([tx, ty]) => { let bi = -1, bd = 1e9; for (let i = 0; i < free.length; i++) { const p = free[i]; const d = (p.hx - tx) ** 2 + (p.hy - ty) ** 2; if (d < bd) { bd = d; bi = i; } } if (bi >= 0) { const p = free.splice(bi, 1)[0]; p.tx = tx; p.ty = ty; } });
-    this._f = { pts, w, h, rect: tg.length ? { x: fx0, y: fy0, w: fw, h: fh } : null, mode: 0, m: 0 };
+    tg.sort((a, b) => (b[2] ? 1 : 0) - (a[2] ? 1 : 0));
+    tg.forEach(([tx, ty, ck]) => { let bi = -1, bd = 1e9; for (let i = 0; i < free.length; i++) { const p = free[i]; const d = (p.hx - tx) ** 2 + (p.hy - ty) ** 2; if (d < bd) { bd = d; bi = i; } } if (bi >= 0) { const p = free.splice(bi, 1)[0]; p.tx = tx; p.ty = ty; p.ck = !!ck; p.cv = 0; } });
+    this._f = { pts, w, h, rect: tg.length ? { x: fx0, y: fy0, w: fw, h: fh } : null, mode: 0, m: 0, ckOn: 0, ckm: 0, wt: 0, wx: 0, wy: 0 };
     let cv = el.querySelector('canvas'); if (!cv) { cv = document.createElement('canvas'); cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%'; el.appendChild(cv); }
     const dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = w * dpr; cv.height = h * dpr; this._cv = cv; this._ctx = cv.getContext('2d'); this._ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this._fieldDraw(performance.now());
@@ -290,7 +296,7 @@ class Component extends DCLogic {
   _fieldTick = t => { this._fRaf = 0; if (!this._f) return; this._fieldDraw(t); if (this._vis !== false && !document.hidden) this._fRaf = requestAnimationFrame(this._fieldTick); };
   _fieldDraw(t) {
     const f = this._f, c = this._ctx; if (!f || !c) return;
-    f.m += ((f.mode ? 1 : 0) - f.m) * .045; const m = f.m;
+    f.m += ((f.mode ? 1 : 0) - f.m) * .045; const m = f.m; f.ckm += ((f.ckOn ? 1 : 0) - f.ckm) * .06;
     const mx = this._mx, my = this._my, R = 150;
     c.clearRect(0, 0, f.w, f.h); c.lineCap = 'round';
     for (const p of f.pts) {
@@ -301,9 +307,12 @@ class Component extends DCLogic {
       if (mx != null) { const dx = mx - gx, dy = my - gy, d = Math.hypot(dx, dy); if (d < R && d > .1) { near = Math.pow(1 - d / R, 2); gx += dx / d * near * 22; gy += dy / d * near * 22; } }
       p.x += (gx - p.x) * .14; p.y += (gy - p.y) * .14;
       const on = p.tx !== null ? m : 0;
-      let o = p.o * (1 - m * .85) + on * .62 + near * .5; if (p.ac && !this._red) o *= .65 + .35 * (tw * .5 + .5);
-      const r = p.r * (1 + near * .5 - on * .2);
-      c.strokeStyle = on > .3 ? 'rgba(143,176,255,' + Math.min(1, o).toFixed(3) + ')' : (p.blue ? 'rgba(200,220,255,' : 'rgba(255,255,255,') + Math.min(1, o).toFixed(3) + ')';
+      let ring = 0, ckT = 0;
+      if (f.wt) { const el = t - f.wt, R = el * .5, dd = Math.hypot(p.x - f.wx, p.y - f.wy); if (el < 1800) ring = Math.max(0, 1 - Math.abs(dd - R) / 36) * on; if (p.ck && f.ckOn && dd < R) ckT = Math.min(1, (R - dd) / 50); }
+      p.cv = (p.cv || 0) + (ckT - (p.cv || 0)) * .12;
+      let o = p.o * (1 - m * .85) + on * .62 * (1 - .7 * f.ckm * (1 - p.cv)) + near * .5 + ring * .45; if (p.ac && !this._red) o *= .65 + .35 * (tw * .5 + .5);
+      const r = p.r * (1 + near * .5 - on * .2 + ring * .5 + (p.cv || 0) * .55);
+      c.strokeStyle = p.cv > .05 ? 'rgba(111,224,174,' + Math.min(1, Math.max(o, .95 * p.cv)).toFixed(3) + ')' : on > .3 ? 'rgba(143,176,255,' + Math.min(1, o).toFixed(3) + ')' : (p.blue ? 'rgba(200,220,255,' : 'rgba(255,255,255,') + Math.min(1, o).toFixed(3) + ')';
       c.lineWidth = p.sw; c.beginPath(); c.moveTo(p.x - r, p.y); c.lineTo(p.x + r, p.y); c.moveTo(p.x, p.y - r); c.lineTo(p.x, p.y + r); c.stroke();
     }
   }
@@ -344,9 +353,9 @@ class Component extends DCLogic {
       this._c4At(5300, () => { lbl.textContent = '✦ AI · organizing…'; go(ai, fx + fw * .55, fy + fh * .5, 1300); });
       this._c4At(5600, () => { f.mode = 1; this._fieldKick(); pin.classList.remove('on'); });
       this._c4At(7300, () => { lbl.textContent = '✦ AI · structured ✓'; go(ai, fx + Math.max(0, fw - 180), fy - 34, 1000); });
-      this._c4At(7600, () => go(me, fx + fw * .45, fy + fh * .38, 1200));
-      this._c4At(8900, () => { tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go'); mel.textContent = 'Sergey · done ✓'; mel.style.background = '#6FE0AE'; dw.classList.add('on'); });
-      this._c4At(11200, () => { f.mode = 0; });
+      this._c4At(7600, () => go(me, fx + fw * .08, fy + fh * .9, 1200));
+      this._c4At(8900, () => { tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go'); mel.textContent = 'Sergey · done ✓'; mel.style.background = '#6FE0AE'; dw.classList.add('on'); f.ckOn = 1; f.wt = performance.now(); f.wx = fr.x + fr.w * .08; f.wy = fr.y + fr.h * .9; this._fieldKick(); });
+      this._c4At(11200, () => { f.mode = 0; f.ckOn = 0; f.wt = 0; });
     }
     this._c4At(11200, () => { hl.classList.add('off'); dw.classList.add('off'); pin.classList.remove('on'); });
     this._c4At(11800, () => { go(me, ...restMe, 1300); go(ai, ...restAi, 1300); lbl.textContent = '✦ AI'; });
