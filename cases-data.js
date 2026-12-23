@@ -9,7 +9,7 @@ window.CASE_DB = {
   cases: {
     polaris: {
       ready: true, color: '#C9D8FF',
-      title: 'Polaris Integration', tag: 'Media planning', card: 'images/pasted-1786702486027-0.png',
+      title: 'Polaris Integration', tag: 'Media planning', card: 'images/polaris-cover-2026.png',
       legacy: 'archive/Case Polaris Integration v4.dc.html',
       hero: {
         title: 'Polaris integration',
@@ -22,7 +22,7 @@ window.CASE_DB = {
         ]
       },
       sections: [
-        { layout: 'bare', parts: [{ type: 'image', src: 'images/polaris-final-screen.png', alt: 'Polaris integration', caption: 'FINAL SCREEN / PARTNER PLATFORM RESPONSE', cover: true, bare: true, radius: '8px' }] },
+        { layout: 'bare', parts: [{ type: 'image', src: 'images/polaris-cover-2026.png', alt: 'Polaris integration', caption: 'FINAL SCREEN / PARTNER PLATFORM RESPONSE', cover: true, bare: true, radius: '8px' }] },
         { id: 'outcome', nav: 'Outcome', label: 'OUTCOME', parts: [
           { type: 'beforeAfter', before: 'Transitioning between Polaris and the partner platform creates friction and extends the planning cycle, impacting productivity and increasing error risk.', after: 'If a venue is not available, an alternative venue proposal is provided directly within our system.', metric: { v: '−30%', t: 'planning cycle process of work time.' } }
         ] },
@@ -88,7 +88,7 @@ window.CASE_DB = {
         ] },
         { id: 'wireframes', nav: 'Wireframes', label: 'WIREFRAMES', tone: 'tint', parts: [
           { type: 'body', text: 'After the user flow was approved by the product manager, I began working on low-fidelity (LOFI) wireframes to visualize the concepts and provide a visual representation of the application’s layout and structure.' },
-          { type: 'gallery', cols: 1, bare: true, wf: true, items: [
+          { type: 'gallery', cols: 2, bare: true, wf: true, radius: '8px', items: [
             { step: 'STEP 01', head: 'THE USER CREATES A NEW CAMPAIGN', src: 'images/pasted-1792502718170-0.png', alt: 'Wireframe step 1' },
             { step: 'STEP 02', head: 'THE USER SAVES THE NEW CAMPAIGN PLAN', src: 'images/pasted-1792502727843-0.png', alt: 'Save form' },
             { step: 'STEP 03', head: 'THE USER WAITS FOR THE THIRD-PARTY PLATFORM RESPONSE', src: 'images/pasted-1792502733184-0.png', alt: 'Wireframe step 2' },
@@ -100,7 +100,7 @@ window.CASE_DB = {
             { text: 'My next step was building all the components in Figma.\nFor the system, we added several new elements: a table where users can manage advertising spaces, new statuses for advertising spaces, a legend, and parameters for the tooltip.' },
             { accent: true, text: '**It is important for me to maintain consistency with the elements already in the system**, and every time I add something to the system, I check the existing components.' }
           ] },
-          { type: 'image', bare: true, radius: '8px', src: 'images/polaris-integration-2025-images/Frame-486-1.png', alt: 'UI elements' }
+          { type: 'image', bare: true, radius: '8px', src: 'images/polaris-ui-elements-2026.png', alt: 'UI elements' }
         ] },
         { id: 'testing', nav: 'User testing', label: 'USER TESTING', parts: [
           { type: 'statement', text: 'This prototype was showcased separately to both users and developers in dedicated meetings to ensure that we were on the right track.' },
@@ -112,9 +112,9 @@ window.CASE_DB = {
         ] },
         { id: 'final', nav: 'Final result', label: 'FINAL RESULT', tone: 'tint', parts: [
           { type: 'gallery', cols: 1, group: 'final', bare: true, radius: '8px', items: [
-            { src: 'images/polaris-final-media-types.png', alt: 'Plan: media types filter', caption: 'SELECTING MEDIA TYPES IN THE PLAN FILTER' },
-            { src: 'images/3.png', alt: 'Map with vendor response views', caption: 'NEW MAP TOOL: VENDOR RESPONSE AND VENUE AVAILABILITY ON THE MAP' },
-            { src: 'images/pasted-1791474995509-0.png', alt: 'Vendor responses in map and table', caption: 'FULL VENDOR RESPONSE TOOLSET: DATA TABLE WITH ALL VENUE RESPONSES, STATUS LEGEND AND VENUE TOOLTIP' }
+            { src: 'images/polaris-media-types-2026.png', alt: 'Plan: media types filter', caption: 'SELECTING MEDIA TYPES IN THE PLAN FILTER' },
+            { src: 'images/polaris-save-plan-2026.png', alt: 'Save plan dialog', caption: 'SAVING THE PLAN: CLIENT, CAMPAIGN, DATES AND BUDGET IN ONE FORM' },
+            { src: 'images/polaris-toolset-2026.png', alt: 'Vendor responses in map and table', caption: 'FULL VENDOR RESPONSE TOOLSET: DATA TABLE WITH ALL VENUE RESPONSES, STATUS LEGEND AND VENUE TOOLTIP' }
           ] }
         ] },
         { id: 'impact', nav: 'Impact & conclusion', label: 'IMPACT', tone: 'panel', parts: [
