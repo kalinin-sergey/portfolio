@@ -9,7 +9,7 @@ window.CASE_DB = {
   cases: {
     polaris: {
       ready: true, color: '#C9D8FF',
-      title: 'Polaris Integration', tag: 'Media planning', card: 'images/polaris-cover-2026.png',
+      title: 'Polaris Integration', tag: 'Media planning', card: 'images/pasted-1786702486027-0.png',
       legacy: 'archive/Case Polaris Integration v4.dc.html',
       hero: {
         title: 'Polaris integration',
