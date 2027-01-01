@@ -1,0 +1,25 @@
+/* Design tokens — the only place raw values live */
+:root{
+  /* palette */
+  --c-ink:#0A0A0B;--c-ink-2:#4B5563;--c-ink-3:#6B7280;
+  --c-surface:#FFFFFF;--c-surface-2:#F3F6FC;--c-surface-3:#E3EAF8;/* outlines, dividers: #CBD3E1 stays visible on grey; --c-fill is for fills only */
+  --c-line:#CBD3E1;--c-fill:#E6E9F0;
+  --c-accent:#2563EB;--c-accent-strong:#1D4ED8;--c-accent-10:rgba(37,99,235,.1);--c-accent-35:rgba(37,99,235,.35);
+  --c-on-dark:#FFFFFF;--c-on-dark-2:rgba(255,255,255,.72);--c-on-dark-3:rgba(255,255,255,.45);--c-on-dark-line:rgba(255,255,255,.16);
+  --c-success:#5ED3A4;
+  /* type */
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+  --fs-label:11px;--fs-small:14px;--fs-body:16px;
+  --fs-title-s:clamp(20px,2vw,26px);--fs-title-m:clamp(28px,3.6vw,46px);--fs-display:clamp(38px,6vw,78px);
+  --fw-regular:400;--fw-semibold:600;--fw-bold:800;
+  /* spacing */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-7:32px;--sp-8:48px;--sp-9:64px;
+  --sp-card:clamp(20px,2.4vw,32px);--sp-block:clamp(24px,4vw,56px);--sp-section:clamp(48px,6vw,96px);--sp-gutter:clamp(18px,3vw,40px);
+  --container:1180px;
+  /* radius */
+  --r-s:8px;--r-m:16px;--r-l:20px;--r-pill:99px;
+  /* elevation */
+  --shadow-line:inset 0 0 0 1px var(--c-line);
+  --shadow-float:0 1px 2px rgba(10,10,11,.06),0 12px 30px -16px rgba(10,10,11,.28);
+  --shadow-media:0 24px 48px -28px rgba(30,58,120,.38);
+}

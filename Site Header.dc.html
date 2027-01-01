@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="ds/tokens.css"><link rel="stylesheet" href="ds/components.css"></helmet>
+<div class="bar">
+<a class="lg" href="{{ hHome }}" style="color:inherit;text-decoration:none">SK<span class="lg-more"> / PRODUCT DESIGN</span></a>
+<nav><a class="{{ homeCls }}" href="{{ hHome }}">Home</a><a href="{{ hWork }}">Work</a><a href="{{ hAbout }}">About</a><a href="{{ hContact }}">Contact</a></nav>
+<div class="bar-end"><button class="btn" type="button" popovertarget="contact-pop">Get in touch</button>
+<button class="menu-btn" type="button" popovertarget="nav-pop" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<div class="pop" id="nav-pop" popover="auto">
+<a class="pop-row" href="{{ hHome }}" onClick="{{ closeNav }}">Home</a>
+<a class="pop-row" href="{{ hWork }}" onClick="{{ closeNav }}">Work</a>
+<a class="pop-row" href="{{ hAbout }}" onClick="{{ closeNav }}">About</a>
+<a class="pop-row" href="{{ hContact }}" onClick="{{ closeNav }}">Contact</a>
+</div>
+<div class="pop" id="contact-pop" popover="auto">
+<div class="pop-row"><a href="mailto:kalininsergey85@gmail.com">kalininsergey85@gmail.com</a><button class="pop-copy" type="button" onClick="{{ copy }}">{{ copyLabel }}</button></div>
+<a class="pop-row" href="https://www.linkedin.com/in/sergey-kalinin-8b450732/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+<a class="pop-row" href="tel:+972547978881">+972 54 797-888-1 <span>↗</span></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { copied: false };
+  closeNav = () => { const m = document.getElementById('nav-pop'); if (m && m.hidePopover) m.hidePopover(); };
+  copy = () => {
+    const mail = 'kalininsergey85@gmail.com';
+    const done = () => { this.setState({ copied: true }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ copied: false }), 1600); };
+    const old = () => { const a = document.createElement('textarea'); a.value = mail; document.getElementById('contact-pop').appendChild(a); a.select(); const ok = document.execCommand('copy'); a.remove(); if (ok) done(); };
+    navigator.clipboard ? navigator.clipboard.writeText(mail).then(done, old) : old();
+  };
+  renderVals() {
+    const home = this.props.current === 'home';
+    const base = home ? '' : 'index.html';
+    return { closeNav: this.closeNav, copy: this.copy, copyLabel: this.state.copied ? 'Copied' : 'Copy', homeCls: home ? 'on' : '', hHome: base || '#top', hWork: base + '#work', hAbout: base + '#about', hContact: base + '#contact' };
+  }
+}
+</script>
+</body></html>

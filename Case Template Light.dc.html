@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><title>Case study — Sergey Kalinin</title><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="ds/tokens.css"><link rel="stylesheet" href="ds/components.css"><style>
+*{box-sizing:border-box}
+html,body,#dc-root,#dc-root>div{height:auto !important}
+html,body{margin:0;background:var(--c-surface);color:var(--c-ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;color-scheme:light}
+a{color:inherit;text-decoration:none}
+h1,h2{font-weight:var(--fw-bold) !important;letter-spacing:-.04em !important}
+main{display:flex;flex-direction:column}
+main>section{--x:max(var(--sp-gutter),calc((100% - var(--container) + 2 * var(--sp-gutter)) / 2));position:relative;padding:var(--sp-section) var(--x);scroll-margin-top:var(--sp-6)}
+.hero{display:flex;flex-direction:column;gap:var(--sp-6);padding-bottom:var(--sp-card)}
+main>section.l-bare{padding-top:var(--sp-4)}
+.sec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--sp-card)}
+.sec>.row{grid-column:2;min-width:0}.sec>.row.wide,.l-bare>.row{grid-column:1/-1}
+.l-bare{grid-template-columns:minmax(0,1fr)}.l-bare>.lbl{display:none}.lbl{min-width:0}
+.sec .lbl>sc-if>span,.lbl .eyebrow{white-space:nowrap}
+main>section.band,main>section.more{background:var(--c-surface-2);box-shadow:inset 0 1px 0 var(--c-line),inset 0 -1px 0 var(--c-line)}
+main>section.band .pt-image>div{background:var(--c-surface) !important}
+main .pt-image>div:has(img[src$=".webp"]){background:transparent !important}
+#wireframes .ifr,#wireframes .ifr img{border-radius:0 !important}
+.pt-h3:not(:first-child){margin-top:var(--sp-4)}
+.pt-flow:not(:first-child),.pt-image:not(:first-child),.pt-gallery:not(:first-child),.pt-cards:not(:first-child),.pt-profile:not(:first-child){margin-top:var(--sp-4)}
+.pt-metrics:not(:first-child){margin-top:var(--sp-7)}
+.pt-eyebrow+.pt-image{margin-top:calc(-1 * var(--sp-1))}
+.more{display:flex;flex-direction:column;gap:var(--sp-card)}
+.foot{display:flex;flex-direction:column;gap:var(--sp-6);background:var(--c-ink);color:var(--c-on-dark);--c-ink-2:var(--c-on-dark-2);--c-ink-3:var(--c-on-dark-3)}
+main>section.foot{padding-top:var(--sp-block);padding-bottom:var(--sp-card)}
+.foot>div:first-child{border-top:0 !important;padding-top:0 !important}
+.foot .btn.gh{background:transparent;color:var(--c-on-dark);box-shadow:inset 0 0 0 1px var(--c-on-dark-line)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.zoom img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.pn:hover .zoom img{transform:scale(1.04)}
+@supports (grid-template-rows:subgrid){.gal.wf>figure{display:grid !important;grid-template-rows:subgrid;grid-row:span 2;row-gap:var(--sp-3)}}
+.gal.wf{align-items:start}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:980px){.ppair{grid-template-columns:minmax(0,1fr) !important}.ppair>div{border-right:0 !important}.plists{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:900px){.flowrow{flex-direction:column !important}.flowrow>div{flex:none !important;min-height:0 !important}.flowrow>.arr{transform:rotate(90deg);height:24px}.flow-small>div{gap:var(--sp-3) !important}.loopline,.loopnote,.lanes{display:none !important}.flowrow>.mnote{display:flex !important}.sec,.pnav{grid-template-columns:minmax(0,1fr) !important}.sec>.row{grid-column:1/-1}}
+@media (max-width:560px){.plists,.gal{grid-template-columns:minmax(0,1fr) !important}}
+.pt-video:not(:first-child),.pt-quote:not(:first-child),.pt-options:not(:first-child),.pt-table:not(:first-child),.pt-split:not(:first-child),.pt-bars:not(:first-child),.pt-scope:not(:first-child),.pt-timeline:not(:first-child),.pt-callout:not(:first-child),.pt-quotes:not(:first-child),.pt-tree:not(:first-child),.pt-list:not(:first-child),.pt-pair:not(:first-child),.pt-results:not(:first-child),.pt-stack:not(:first-child),.pt-states:not(:first-child),.pt-beforeAfter:not(:first-child){margin-top:var(--sp-4)}
+.pt-eyebrow+.pt-gallery,.pt-eyebrow+.pt-flow,.pt-eyebrow+.pt-metrics{margin-top:calc(-1 * var(--sp-1))}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+.gal.wf>figure>div:first-child{min-height:33px}
+.sidescroll{scrollbar-width:thin}
+@media (max-width:980px){.sfill{min-height:0 !important;height:auto !important}.sfill img{position:static !important;height:auto !important}.tline{display:none !important}.cols3{grid-template-columns:minmax(0,1fr) !important}.ohead{display:none !important}.orow{grid-template-columns:minmax(0,1fr) !important}.ppair{grid-template-columns:minmax(0,1fr) !important}.ppair>div{border-right:0 !important}.plists{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width:900px){.strow{flex-direction:column !important;align-items:stretch !important;min-width:0 !important}.strow>.sedge{flex:none !important;min-width:0 !important;flex-direction:row !important;padding:var(--sp-3) 0 !important}.strow>.sedge>div{flex:1;flex-direction:column}.strow .sarr{transform:rotate(90deg)}.loopnote{margin:0 !important;white-space:normal !important}.flowrow{flex-direction:column !important}.flowrow>div{flex:none !important}.flowrow>.arr{transform:rotate(90deg);height:28px}.loopline{display:none !important}.flowrow>.mnote{display:flex !important}.loopnote{display:none !important}.flowrow>div:not(.arr){min-height:0 !important;justify-content:flex-start !important;gap:var(--sp-3) !important}.flow-small~.loopnote{margin:0 !important;white-space:normal !important}.flow-small{flex-direction:column !important}.flow-small>.arr{transform:rotate(90deg);height:24px}.flow-small>div{min-height:0 !important;flex:none !important}.flow-small~.lanes,.lanes{display:none !important}.flow-small+.loopline{display:none !important}.flow-small>.mnote{display:flex !important}.flow-small~.loopnote{display:none !important}.tl{grid-template-columns:minmax(0,1fr) !important;gap:var(--sp-block) !important;padding-left:var(--sp-7)}.tl>.tline{left:5px !important;right:auto !important;top:6px !important;bottom:6px !important;width:1px !important;height:auto !important}.tl>div>span:first-child{position:absolute;left:-28px;top:2px}.tl>.tline{display:none !important}.tl>div:not(.tline):not(:last-child)::after{content:'';position:absolute;left:-22.5px;top:22px;bottom:calc(8px - var(--sp-block));width:1px;background:var(--c-line)}.hero{padding:var(--sp-block) !important}.ifr{padding:0 !important;background:transparent !important;box-shadow:none !important}.ifr img{border-radius:var(--ir,var(--r-m)) !important}img.wf,.ifr img.wf{border-radius:var(--r-s) !important}.ifr:has(img.wf){border-radius:var(--r-s) !important}.shell{grid-template-columns:minmax(0,1fr) !important}.side{display:none !important}.mtop{display:flex !important;position:fixed !important;top:0 !important;left:0;right:0}.shell{padding-top:calc(52px + var(--mtop-m) * 2) !important}.sec{grid-template-columns:minmax(0,1fr) !important}.sec>.row{grid-column:1/-1 !important}.pnav{grid-template-columns:minmax(0,1fr) !important}html:not(.theme-c) .l-panel{margin:0 var(--px) var(--sp-card)}.theme-c{--sec-pad:var(--px) !important;--sec-ring:inset 0 0 0 1px var(--c-line) !important}html.theme-c.theme-cd{--sec-bg:#1D1A16 !important;--sec-ring:inset 0 0 0 1px var(--c-line) !important}}
+@media (max-width:560px){.plists{grid-template-columns:minmax(0,1fr) !important}.gal{grid-template-columns:minmax(0,1fr) !important}}
+main img.shot{box-shadow:0 0 0 1px rgba(20,30,60,.12),0 12px 32px -8px rgba(30,50,100,.18)}
+main .ifr:has(>img.shot){overflow:visible !important}
+/* No card around pictures: they take the full column width. */
+main .iwrap,main .ifr,main .isplit,main>section.band .pt-image>div.iwrap{padding:0 !important;background:transparent !important;box-shadow:none !important;overflow:visible !important}
+main .iwrap>img,main .isplit>img{padding:0 !important;background:transparent !important;border-radius:var(--r-m) !important}
+main .pt-image .ohead{padding:0 !important}
+/* Captions sit above their picture, with a rule that separates the block from what precedes it. */
+main .pt-image figure>figcaption{order:-1;border-top:1px solid var(--c-line);padding-top:var(--sp-4)}
+main figure>figcaption{order:-1}
+main .gcap{border-top:1px solid var(--c-line);padding-top:var(--sp-4);margin-bottom:var(--sp-3)}
+main .pt-image:has(figcaption):not(:first-child),main .pt-gallery:has(>.gcap):not(:first-child){margin-top:var(--sp-7)}
+/* Hierarchy: subheadings are clearly larger than body text, and a heading is never cut off from its picture by a rule. */
+main .pt-h3 h3{font-size:var(--fs-title-s) !important}
+main .pt-h3:not(:first-child){margin-top:var(--sp-7)}
+main .row.wide+.row>.pt-h3:first-child{margin-top:var(--sp-7)}
+main .pt-h3~.pt-image figcaption,main .pt-body~.pt-image figcaption,main .row:has(>.pt-h3:only-child)+.row figcaption{border-top:0;padding-top:0}
+/* Flow diagrams have no outer frame; the step cards carry the structure. */
+main .flowbox{padding:0 !important;background:transparent !important;box-shadow:none !important}
+main>section:not(.band):not(.more) .flowbox .fstep{background:var(--c-surface-2) !important}
+main>section.band .flowbox .fstep{background:var(--c-surface) !important}
+</style></helmet>
+
+<dc-import name="Site Header" current="case" hint-size="100%,60px"></dc-import>
+
+<div class="shell">
+
+<main>
+
+<section class="hero rv">
+<div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-accent)"><a href="{{ homeWork }}" style="color:var(--c-ink-2)">WORK</a><span style="color:var(--c-ink-3)">/</span><span>{{ tagUpper }}</span></div>
+<h1 style="position:relative;margin:0;max-width:24ch;font:var(--fw-semibold) var(--fs-display)/.98 var(--font);letter-spacing:-.055em;color:var(--c-ink);text-wrap:balance">{{ hero.title }}</h1>
+<p style="position:relative;margin:0;max-width:50ch;font:var(--fw-regular) var(--fs-body)/1.55 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ hero.lead }}</p>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--sp-3);margin-top:var(--sp-2)">
+<sc-for list="{{ hero.meta }}" as="m" hint-placeholder-count="4">
+<div class="card card-sm">
+<span style="font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ m.k }}</span>
+<span style="font:var(--fw-regular) var(--fs-body)/1.4 var(--font);color:var(--c-ink);text-wrap:pretty">{{ m.v }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<sc-for list="{{ sections }}" as="s" hint-placeholder-count="4">
+<section id="{{ s.id }}" class="{{ s.cls }}">
+<div class="lbl"><sc-if value="{{ s.label }}" hint-placeholder-val="{{ true }}"><span class="eyebrow is-accent">{{ s.label }}</span></sc-if></div>
+
+<sc-for list="{{ s.rows }}" as="row" hint-placeholder-count="1">
+<div class="{{ row.cls }}" style="display:flex;flex-direction:column;gap:var(--sp-4)">
+<sc-for list="{{ row.parts }}" as="p" hint-placeholder-count="2">
+<div class="{{ p.cls }}" style="min-width:0">
+
+<sc-if value="{{ p.isStatement }}" hint-placeholder-val="{{ false }}"><p style="margin:0;max-width:{{ p.maxw }};font:var(--fw-semibold) var(--fs-title-s)/1.22 var(--font);letter-spacing:-.028em;color:var(--c-ink);text-wrap:pretty"><sc-for list="{{ p.rich }}" as="g"><span style="font-weight:{{ g.w }};font-style:{{ g.fs }};color:{{ g.c }}">{{ g.t }}</span></sc-for></p></sc-if>
+
+<sc-if value="{{ p.isBody }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding-top:{{ p.rpad }};border-top:{{ p.rline }};max-width:62ch;font:var(--fw-regular) var(--fs-body)/1.65 var(--font);color:{{ p.color }};text-wrap:pretty;white-space:pre-line"><sc-for list="{{ p.rich }}" as="g"><span style="font-weight:{{ g.w }};font-style:{{ g.fs }};color:{{ g.c }}">{{ g.t }}</span></sc-for></p></sc-if>
+
+<sc-if value="{{ p.isH2 }}" hint-placeholder-val="{{ false }}"><h2 style="margin:0;max-width:30ch;font:var(--fw-semibold) var(--fs-title-m)/1.14 var(--font);letter-spacing:-.035em;color:var(--c-ink);text-wrap:pretty">{{ p.text }}</h2></sc-if>
+
+<sc-if value="{{ p.isH3 }}" hint-placeholder-val="{{ false }}"><h3 style="margin:0;padding-top:{{ p.ruleTop }};border-top:{{ p.rule }};font:var(--fw-semibold) var(--fs-body)/1.3 var(--font);letter-spacing:-.01em;color:var(--c-ink)"><sc-if value="{{ p.num }}" hint-placeholder-val="{{ false }}"><span style="margin-right:var(--sp-3);color:var(--c-accent)">{{ p.num }}</span></sc-if>{{ p.text }}</h3></sc-if>
+
+<sc-if value="{{ p.isEyebrow }}" hint-placeholder-val="{{ false }}"><div style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:{{ p.ec }}">{{ p.text }}</div></sc-if>
+
+<sc-if value="{{ p.isNote }}" hint-placeholder-val="{{ false }}"><div style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.text }}</div></sc-if>
+
+<sc-if value="{{ p.isCols }}" hint-placeholder-val="{{ false }}"><div class="{{ p.ccls }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--sp-card)">
+<sc-for list="{{ p.items }}" as="c"><div style="display:flex;flex-direction:column;gap:var(--sp-3);padding-top:var(--sp-4);border-top:{{ c.border }}"><sc-if value="{{ c.label }}" hint-placeholder-val="{{ false }}"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:{{ c.lc }}">{{ c.label }}</span></sc-if><sc-if value="{{ c.title }}" hint-placeholder-val="{{ false }}"><h3 style="margin:0;font:var(--fw-semibold) var(--fs-body)/1.3 var(--font);letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty">{{ c.title }}</h3></sc-if><sc-if value="{{ c.text }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty;white-space:pre-line"><sc-for list="{{ c.rich }}" as="g"><span style="font-weight:{{ g.w }};font-style:{{ g.fs }};color:{{ g.c }}">{{ g.t }}</span></sc-for></p></sc-if><sc-if value="{{ c.sub }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-1)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ c.sub.label }}</span><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink);text-wrap:pretty">{{ c.sub.text }}</p></div></sc-if></div></sc-for>
+</div></sc-if>
+
+<sc-if value="{{ p.isStates }}" hint-placeholder-val="{{ false }}"><div class="sidescroll" style="overflow-x:auto;padding:var(--sp-card);border-radius:var(--r-l);background:var(--c-surface-2);box-shadow:var(--shadow-line)"><div class="strow" style="display:flex;align-items:center;min-width:860px"><sc-for list="{{ p.nodes }}" as="s"><sc-if value="{{ s.edge }}" hint-placeholder-val="{{ false }}"><div class="sedge" style="flex:1 1 0;min-width:140px;display:flex;flex-direction:column;gap:var(--sp-3);padding:0 var(--sp-3)"><div style="display:flex;align-items:center;gap:var(--sp-2);font:var(--fw-regular) var(--fs-body)/1.3 var(--font);color:var(--c-ink-2)"><span style="flex:1;text-align:center;text-wrap:balance">{{ s.f }}</span><span class="sarr" style="color:var(--c-accent)">→</span></div><sc-if value="{{ s.b }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:var(--sp-2);font:var(--fw-regular) var(--fs-body)/1.3 var(--font);color:var(--c-ink-2)"><span class="sarr" style="color:var(--c-accent)">←</span><span style="flex:1;text-align:center;text-wrap:balance">{{ s.b }}</span></div></sc-if></div></sc-if><div style="flex:0 0 auto;display:flex;flex-direction:column;gap:var(--sp-2);align-items:center;min-width:120px;padding:var(--sp-5) var(--sp-6);border-radius:var(--r-m);background:var(--c-surface);box-shadow:var(--shadow-line)"><span style="font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ s.num }}</span><span style="font:var(--fw-semibold) var(--fs-body)/1.3 var(--font);letter-spacing:-.01em;color:var(--c-ink)">{{ s.t }}</span></div></sc-for></div></div></sc-if>
+
+<sc-if value="{{ p.isCards }}" hint-placeholder-val="{{ false }}"><div class="flowrow" style="display:flex;align-items:stretch">
+<sc-for list="{{ p.items }}" as="c"><sc-if value="{{ c.arrow }}" hint-placeholder-val="{{ false }}"><div class="arr" style="flex:0 0 40px;align-self:center;display:flex;align-items:center;justify-content:center;font:var(--fw-regular) var(--fs-title-s)/1 var(--font);color:var(--c-accent)">{{ p.connector }}</div></sc-if><div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-card);border-radius:var(--r-l);background:{{ c.bg }};box-shadow:var(--shadow-line)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:{{ c.lc }}">{{ c.label }}</span><h3 style="margin:0;font:var(--fw-semibold) var(--fs-body)/1.3 var(--font);letter-spacing:-.01em">{{ c.title }}</h3><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty;white-space:pre-line"><sc-for list="{{ c.rich }}" as="g"><span style="font-weight:{{ g.w }};font-style:{{ g.fs }};color:{{ g.c }}">{{ g.t }}</span></sc-for></p></div></sc-for>
+</div></sc-if>
+
+<sc-if value="{{ p.isFlow }}" hint-placeholder-val="{{ false }}"><div class="flowbox" style="display:flex;flex-direction:column;gap:var(--sp-3);padding:{{ p.pad }};border-radius:var(--r-l);background:var(--c-surface-2);box-shadow:var(--shadow-line)">
+<sc-if value="{{ p.hasLanes }}" hint-placeholder-val="{{ false }}"><div class="lanes" style="display:flex;gap:var(--sp-6)"><sc-for list="{{ p.lanes }}" as="l"><div style="flex:{{ l.span }} 1 0;display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) 0;border-bottom:1px solid var(--c-line);font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:{{ l.c }}"><span style="width:6px;height:6px;border-radius:var(--r-pill);background:{{ l.c }}"></span>{{ l.label }}</div></sc-for></div></sc-if>
+<div class="{{ p.rowCls }}" style="display:flex;align-items:stretch">
+<sc-for list="{{ p.steps }}" as="st"><sc-if value="{{ st.arrow }}" hint-placeholder-val="{{ false }}"><div class="arr" style="flex:0 0 {{ p.arrW }};align-self:center;display:flex;align-items:center;justify-content:center;font:var(--fw-regular) var(--fs-body)/1 var(--font);color:var(--c-accent)">→</div></sc-if><div class="fstep" style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-5);min-height:{{ p.minH }};padding:{{ p.stepPad }};border-radius:var(--r-m);background:{{ p.stepBg }};box-shadow:{{ p.stepShadow }}"><sc-if value="{{ st.tag }}" hint-placeholder-val="{{ false }}"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ st.tag }}</span></sc-if><p style="margin:0;font:{{ p.stepFont }} var(--font);letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty">{{ st.text }}</p></div><sc-if value="{{ st.mnote }}" hint-placeholder-val="{{ false }}"><div class="mnote" style="display:none;justify-content:center;padding-top:var(--sp-3);text-align:center;font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ st.mnote }}</div></sc-if></sc-for>
+</div>
+<sc-if value="{{ p.note }}" hint-placeholder-val="{{ false }}"><div class="loopline" style="margin:0 {{ p.loopR }} 0 {{ p.loopL }};height:28px;border:2px solid var(--c-accent);border-top:0;border-radius:0 0 var(--r-m) var(--r-m);opacity:.8"></div><div class="loopnote" style="margin:0 {{ p.loopR }} 0 {{ p.loopL }};display:flex;justify-content:center;text-align:center;font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent);white-space:nowrap"><span>{{ p.note }}</span></div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{ p.isProfile }}" hint-placeholder-val="{{ false }}"><div style="position:relative;border-radius:var(--r-l);background:var(--c-surface);overflow:hidden"><div aria-hidden="true" style="position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:var(--shadow-line);pointer-events:none"></div>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--sp-4) var(--sp-7);padding:var(--sp-card);border-bottom:1px solid var(--c-line)"><div style="display:flex;flex-direction:column;gap:var(--sp-3)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ p.eyebrow }}</span><h2 style="margin:0;font:var(--fw-semibold) var(--fs-title-s)/1.22 var(--font);letter-spacing:-.025em">{{ p.title }}</h2></div>
+<div style="display:flex;flex-wrap:wrap;gap:var(--sp-card)"><sc-for list="{{ p.facts }}" as="f"><div style="display:flex;flex-direction:column;gap:var(--sp-2);padding-left:var(--sp-5);border-left:1px solid var(--c-line)"><span style="font:var(--fw-regular) var(--fs-body)/1.45 var(--font)">{{ f.v }}</span><span style="font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ f.k }}</span></div></sc-for></div></div>
+<div class="ppair" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--c-line)">
+<div style="display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-card);background:var(--c-surface);border-right:1px solid var(--c-line)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">PAIN POINTS</span><sc-for list="{{ p.pains }}" as="x"><div style="display:grid;grid-template-columns:18px minmax(0,1fr);font:var(--fw-regular) var(--fs-body)/1.45 var(--font)"><span style="color:var(--c-accent)">–</span>{{ x }}</div></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-card)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">GOALS</span><sc-for list="{{ p.goals }}" as="gl"><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty"><sc-for list="{{ gl }}" as="g"><span style="font-weight:{{ g.w }};font-style:{{ g.fs }};color:{{ g.c }}">{{ g.t }}</span></sc-for></p></sc-for></div>
+</div>
+<div class="plists" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-card);padding:var(--sp-card)"><sc-for list="{{ p.lists }}" as="ls"><div style="display:flex;flex-direction:column;gap:var(--sp-3)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ ls.label }}</span><sc-for list="{{ ls.items }}" as="it"><div style="font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2)">{{ it }}</div></sc-for></div></sc-for></div>
+</div></sc-if>
+
+<sc-if value="{{ p.isImage }}" hint-placeholder-val="{{ false }}"><figure style="margin:0;display:flex;flex-direction:column;gap:var(--sp-3)"><sc-if value="{{ p.hasHeads }}" hint-placeholder-val="{{ false }}"><div class="ohead" style="display:grid;grid-template-columns:{{ p.hcols }};gap:var(--sp-4);padding:0 {{ p.pad }}"><sc-for list="{{ p.heads }}" as="hd"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ hd }}</span></sc-for></div></sc-if><div class="iwrap {{ p.fcls }}" style="padding:{{ p.pad }};border-radius:{{ p.fr }};background:{{ p.bg }};box-shadow:{{ p.ring }},{{ p.shadow }};overflow:hidden"><sc-if value="{{ p.src }}" hint-placeholder-val="{{ false }}"><img class="{{ p.wfc }}" loading="lazy" src="{{ p.src }}" alt="{{ p.alt }}" data-lb="1" style="--ir:{{ p.irv }};display:block;width:100%;height:auto;border-radius:{{ p.ir }};background:{{ p.ibg }};padding:{{ p.ipad }};box-sizing:border-box;cursor:zoom-in;view-transition-name:{{ p.vt }}"></sc-if></div><sc-if value="{{ p.caption }}" hint-placeholder-val="{{ false }}"><figcaption style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.caption }}</figcaption></sc-if><sc-if value="{{ p.more }}" hint-placeholder-val="{{ false }}"><button type="button" data-lb-group="{{ p.more.group }}" style="align-self:flex-start;flex:none;white-space:nowrap;display:flex;align-items:center;height:44px;padding:0 var(--sp-5);border-radius:var(--r-pill);border:1px solid var(--c-line);background:transparent;color:var(--c-ink);font:var(--fw-regular) var(--fs-small)/1 var(--font);cursor:pointer" style-hover="opacity:.9;transform:scale(1.03)">{{ p.more.label }}</button></sc-if></figure></sc-if>
+
+<sc-if value="{{ p.isStack }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--sp-4)"><sc-for list="{{ p.items }}" as="im"><img loading="lazy" src="{{ im.src }}" alt="{{ im.alt }}" data-lb="{{ p.group }}" style="display:block;width:100%;height:auto;border-radius:var(--r-m);cursor:zoom-in"></sc-for></div></sc-if>
+<sc-if value="{{ p.isGallery }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ p.caption }}" hint-placeholder-val="{{ false }}"><div class="gcap" style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.caption }}</div></sc-if><div class="gal {{ p.wfc }}" style="display:grid;grid-template-columns:{{ p.grid }};gap:{{ p.gap }}">
+<sc-for list="{{ p.items }}" as="im"><figure style="margin:0;display:flex;flex-direction:column;gap:var(--sp-3);min-width:0"><sc-if value="{{ im.step }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:baseline;gap:var(--sp-4)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent);white-space:nowrap">{{ im.step }}</span><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ im.head }}</span></div></sc-if><div class="ifr" style="padding:{{ p.fpad }};border-radius:{{ p.fr }};background:{{ p.fbg }};box-shadow:{{ p.fsh }};overflow:hidden"><sc-if value="{{ im.capIn }}" hint-placeholder-val="{{ false }}"><div style="margin-bottom:var(--sp-3);font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ im.capIn }}</div></sc-if><sc-if value="{{ im.src }}" hint-placeholder-val="{{ false }}"><img class="{{ p.wfc }}" loading="lazy" src="{{ im.src }}" alt="{{ im.alt }}" data-lb="{{ p.group }}" style="--ir:{{ p.irv }};display:block;width:100%;height:auto;border-radius:{{ p.ir }};cursor:zoom-in"></sc-if></div><sc-if value="{{ im.caption }}" hint-placeholder-val="{{ false }}"><figcaption style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ im.caption }}</figcaption></sc-if></figure></sc-for>
+</div></sc-if>
+
+<sc-if value="{{ p.isVideo }}" hint-placeholder-val="{{ false }}"><figure style="margin:0;display:flex;flex-direction:column;gap:var(--sp-3)"><div style="border-radius:var(--r-m);background:var(--c-surface);box-shadow:var(--shadow-line),var(--shadow-media);overflow:hidden"><video src="{{ p.src }}" poster="{{ p.poster }}" controls="" playsinline="" muted="" loop="" style="display:block;width:100%;height:auto"></video></div><sc-if value="{{ p.caption }}" hint-placeholder-val="{{ false }}"><figcaption style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.caption }}</figcaption></sc-if></figure></sc-if>
+
+<sc-if value="{{ p.isQuote }}" hint-placeholder-val="{{ false }}"><blockquote style="margin:0;display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-card);border-radius:var(--r-l);background:var(--c-surface-2);box-shadow:var(--shadow-line)"><p style="margin:0;max-width:40ch;font:var(--fw-regular) var(--fs-title-s)/1.45 var(--font);letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty">“{{ p.text }}”</p><sc-if value="{{ p.by }}" hint-placeholder-val="{{ false }}"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.by }}</span></sc-if></blockquote></sc-if>
+
+<sc-if value="{{ p.isMetrics }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--sp-4)">
+<sc-for list="{{ p.items }}" as="mt"><div style="display:flex;flex-direction:column;gap:var(--sp-3);padding:{{ p.mpad }};border-top:{{ p.mbt }};border-radius:{{ p.mr }};background:{{ p.mbg }};box-shadow:{{ p.msh }}"><span style="font:var(--fw-semibold) var(--fs-title-m)/1 var(--font);letter-spacing:-.045em;color:var(--c-accent)">{{ mt.v }}</span><span style="font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2)">{{ mt.t }}</span><sc-if value="{{ mt.tag }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-pill);background:var(--c-fill);font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-ink-2)">{{ mt.tag }}</span></sc-if></div></sc-for>
+</div></sc-if>
+
+<sc-if value="{{ p.isLocked }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--sp-card);align-items:center">
+<div style="display:flex;flex-direction:column;gap:var(--sp-5)"><sc-if value="{{ p.text }}" hint-placeholder-val="{{ false }}"><p style="margin:0;max-width:46ch;font:var(--fw-regular) var(--fs-body)/1.65 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ p.text }}</p></sc-if><a href="mailto:kalininsergey85@gmail.com?subject=Enterprise%20Platform%20case" style="align-self:flex-start;display:flex;align-items:center;height:44px;padding:0 var(--sp-5);border-radius:var(--r-pill);background:var(--btn-bg);color:var(--btn-ink);font:var(--fw-regular) var(--fs-small)/1 var(--font)" style-hover="color:var(--btn-ink);opacity:.9">Request access</a></div>
+<div aria-hidden="true" style="position:relative;aspect-ratio:16/9;border-radius:var(--r-m);overflow:hidden;background:var(--c-surface-3);box-shadow:var(--shadow-media)"><div style="position:absolute;inset:0;display:grid;grid-template-columns:22% 1fr;gap:var(--sp-3);padding:var(--sp-4);filter:blur(6px);opacity:.85"><div style="border-radius:var(--r-s);background:var(--c-fill)"></div><div style="display:flex;flex-direction:column;gap:var(--sp-3)"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)"><div style="height:52px;border-radius:var(--r-s);background:rgba(143,176,255,.3)"></div><div style="height:52px;border-radius:var(--r-s);background:var(--c-fill)"></div><div style="height:52px;border-radius:var(--r-s);background:var(--c-fill)"></div></div><div style="flex:1;border-radius:var(--r-s);background:linear-gradient(0deg,rgba(143,176,255,.35),rgba(143,176,255,.05))"></div></div></div><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-pill);background:var(--c-ink);border:1px solid var(--c-line);font:var(--fw-regular) var(--fs-small)/1 var(--font);color:var(--c-surface-2);white-space:nowrap">Password protected</span></div>
+</div></sc-if>
+
+<sc-if value="{{ p.isOptions }}" hint-placeholder-val="{{ false }}"><div style="border-radius:var(--r-l);background:var(--c-surface);box-shadow:var(--shadow-line);overflow:hidden">
+<div class="ohead" style="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:var(--sp-3) var(--sp-6);padding:var(--sp-4) var(--sp-card)"><sc-for list="{{ p.head }}" as="hd"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ hd }}</span></sc-for></div>
+<sc-for list="{{ p.rows }}" as="r"><div class="orow" style="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:var(--sp-3) var(--sp-6);padding:var(--sp-6) var(--sp-card);border-top:1px solid var(--c-line);background:{{ r.bg }}"><div style="display:flex;flex-direction:column;gap:var(--sp-2)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:{{ r.lc }}">{{ r.label }}</span><h3 style="margin:0;font:var(--fw-semibold) var(--fs-body)/1.3 var(--font);letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty">{{ r.title }}</h3></div><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:{{ r.tc }};text-wrap:pretty">{{ r.a }}</p><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:{{ r.tc }};text-wrap:pretty">{{ r.b }}</p></div></sc-for>
+</div></sc-if>
+
+<sc-if value="{{ p.isTable }}" hint-placeholder-val="{{ false }}"><div style="border-radius:var(--r-l);background:var(--c-surface);box-shadow:var(--shadow-line);overflow:hidden">
+<div class="ohead" style="display:grid;grid-template-columns:{{ p.tcols }};gap:var(--sp-3);align-items:center;padding:var(--sp-4) var(--sp-card)"><sc-for list="{{ p.thead }}" as="hd"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ hd.t }}</span></sc-for></div>
+<sc-for list="{{ p.trows }}" as="r"><div class="orow" style="display:grid;grid-template-columns:{{ p.tcols }};gap:var(--sp-3);align-items:start;padding:var(--sp-6) var(--sp-card);border-top:1px solid var(--c-line)"><sc-for list="{{ r.cells }}" as="x"><p style="margin:0;font:{{ x.f }};letter-spacing:{{ x.ls }};text-transform:{{ x.tt }};color:{{ x.c }};text-wrap:pretty">{{ x.t }}</p></sc-for></div></sc-for>
+</div></sc-if>
+
+<sc-if value="{{ p.isSplit }}" hint-placeholder-val="{{ false }}"><div class="ppair" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--sp-card);align-items:{{ p.salign }}">
+<div style="display:flex;flex-direction:column;gap:var(--sp-3)"><sc-if value="{{ p.eyebrow }}" hint-placeholder-val="{{ false }}"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.eyebrow }}</span></sc-if><sc-if value="{{ p.title }}" hint-placeholder-val="{{ false }}"><h2 style="margin:0 0 var(--sp-1);max-width:30ch;font:var(--fw-semibold) var(--fs-title-m)/1.14 var(--font);letter-spacing:-.035em;color:var(--c-ink);text-wrap:pretty">{{ p.title }}</h2></sc-if><div style="display:flex;flex-direction:column;gap:var(--sp-4)"><sc-for list="{{ p.paras }}" as="pr"><p style="margin:0;max-width:62ch;font:var(--fw-regular) var(--fs-body)/1.65 var(--font);color:var(--c-ink-2);text-wrap:pretty"><sc-for list="{{ pr.g }}" as="g"><span style="font-weight:{{ g.w }};font-style:{{ g.fs }};color:{{ g.c }}">{{ g.t }}</span></sc-for></p></sc-for></div></div>
+<figure class="{{ p.fcls }}" style="position:relative;margin:0;display:flex;flex-direction:column;gap:var(--sp-3);height:{{ p.fh }};min-height:{{ p.fmin }}"><div class="isplit" style="flex:1 1 auto;min-height:0;padding:{{ p.ipad }};border-radius:var(--r-m);background:{{ p.ibg }};padding:{{ p.ipad }};box-sizing:border-box"><img loading="lazy" src="{{ p.src }}" alt="{{ p.alt }}" data-lb="1" style="position:{{ p.ipos }};inset:0;display:block;width:100%;height:{{ p.fh }};object-fit:cover;object-position:{{ p.pos }};border-radius:{{ p.iir }};cursor:zoom-in"></div><sc-if value="{{ p.caption }}" hint-placeholder-val="{{ false }}"><figcaption style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.caption }}</figcaption></sc-if></figure>
+</div></sc-if>
+
+<sc-if value="{{ p.isResults }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--sp-card)">
+<div class="cols3" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:var(--sp-card);align-items:start">
+<div style="display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-card);border-radius:var(--r-l);background:var(--c-surface);box-shadow:var(--shadow-line)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ p.cover.label }}</span><span style="font:var(--fw-semibold) var(--fs-title-m)/1 var(--font);letter-spacing:-.045em;color:var(--c-accent)">{{ p.cover.v }}</span><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ p.cover.t }}</p>
+<div style="position:relative;margin-top:var(--sp-6);height:8px;border-radius:var(--r-s);background:var(--c-fill)"><div style="width:{{ p.bar }};height:100%;border-radius:var(--r-s);background:var(--c-accent)"></div><div style="position:absolute;left:{{ p.tgt }};top:-6px;bottom:-6px;width:2px;background:var(--c-ink)"></div><span style="position:absolute;left:{{ p.tgt }};bottom:18px;transform:translateX(-50%);white-space:nowrap;font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.cover.tlabel }}</span></div></div>
+<sc-for list="{{ p.groups }}" as="gr"><div style="display:flex;flex-direction:column;gap:var(--sp-3);padding-top:var(--sp-4);border-top:2px solid var(--c-accent)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ gr.label }}</span><sc-for list="{{ gr.items }}" as="it"><div style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:var(--sp-2);font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2)"><span style="width:6px;height:6px;margin-top:var(--sp-2);border-radius:var(--r-s);background:var(--c-accent)"></span><span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);text-wrap:pretty">{{ it.t }}<sc-if value="{{ it.tag }}" hint-placeholder-val="{{ false }}"><span style="padding:var(--sp-1) var(--sp-2);border-radius:var(--r-pill);background:var(--c-fill);font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-ink-2)">{{ it.tag }}</span></sc-if></span></div></sc-for></div></sc-for>
+</div>
+<sc-if value="{{ p.limits }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--sp-3);padding-top:var(--sp-4);border-top:1px solid var(--c-line)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">LIMITATIONS</span><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--sp-3) var(--sp-card)"><sc-for list="{{ p.limits }}" as="lm"><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ lm }}</p></sc-for></div></div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{ p.isBars }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--sp-4);max-width:640px;padding:var(--sp-card);border-radius:var(--r-l);background:var(--c-surface);box-shadow:var(--shadow-line)"><sc-if value="{{ p.label }}" hint-placeholder-val="{{ false }}"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.label }}</span></sc-if><sc-for list="{{ p.items }}" as="b"><div style="display:flex;flex-direction:column;gap:var(--sp-2)"><div style="display:flex;justify-content:space-between;gap:var(--sp-4);font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:{{ b.lc }}"><span>{{ b.label }}</span><span>{{ b.value }}</span></div><div style="height:10px;border-radius:var(--r-s);background:var(--c-fill);overflow:hidden"><div style="width:{{ b.w }};height:100%;border-radius:var(--r-s);background:{{ b.fill }}"></div></div></div></sc-for></div></sc-if>
+
+<sc-if value="{{ p.isScope }}" hint-placeholder-val="{{ false }}"><div class="ppair" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--sp-card);align-items:start">
+<div style="display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-card);border-radius:var(--r-l);background:var(--c-surface);box-shadow:var(--shadow-line)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ p.card.label }}</span><span style="font:var(--fw-semibold) var(--fs-title-m)/1 var(--font);letter-spacing:-.045em;color:var(--c-accent)">{{ p.card.v }}</span><h3 style="margin:0;font:var(--fw-semibold) var(--fs-body)/1.3 var(--font);letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty">{{ p.card.title }}</h3><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ p.card.text }}</p></div>
+<div style="display:flex;flex-direction:column;gap:var(--sp-card)"><sc-for list="{{ p.items }}" as="it"><div style="display:flex;flex-direction:column;gap:var(--sp-3);padding-top:var(--sp-4);border-top:2px solid var(--c-accent)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ it.label }}</span><h3 style="margin:0;font:var(--fw-semibold) var(--fs-body)/1.3 var(--font);letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty">{{ it.title }}</h3><sc-if value="{{ it.text }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ it.text }}</p></sc-if></div></sc-for></div>
+</div></sc-if>
+
+<sc-if value="{{ p.isTimeline }}" hint-placeholder-val="{{ false }}"><div class="cols3 tl" style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-card)"><div class="tline" aria-hidden="true" style="position:absolute;left:0;right:0;top:5px;height:1px;background:var(--c-line)"></div><sc-for list="{{ p.items }}" as="it"><div style="position:relative;display:flex;flex-direction:column;gap:var(--sp-3)"><span style="width:12px;height:12px;box-sizing:border-box;border-radius:var(--r-pill);border:2px solid var(--c-accent);background:{{ it.dot }}"></span><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:{{ it.lc }}">{{ it.label }}</span><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ it.text }}</p></div></sc-for></div></sc-if>
+
+<sc-if value="{{ p.isCallout }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--sp-3);padding-left:var(--sp-card);border-left:2px solid var(--c-accent)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ p.label }}</span><p style="margin:0;max-width:62ch;font:var(--fw-regular) var(--fs-body)/1.65 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ p.text }}</p></div></sc-if>
+
+<sc-if value="{{ p.isQuotes }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--sp-4)"><sc-for list="{{ p.items }}" as="q"><blockquote style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-6);padding:var(--sp-card);border-radius:var(--r-l);background:var(--c-surface-2);box-shadow:var(--shadow-line)"><div style="display:flex;flex-direction:column;gap:var(--sp-2)"><span aria-hidden="true" style="font:var(--fw-semibold) var(--fs-title-m)/.8 var(--font);color:var(--c-accent)">“</span><p style="margin:0;font:var(--fw-regular) var(--fs-title-s)/1.45 var(--font);letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty">{{ q.text }}</p></div><span style="padding-top:var(--sp-3);border-top:1px solid var(--c-line);font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ q.by }}</span></blockquote></sc-for></div></sc-if>
+
+<sc-if value="{{ p.isTree }}" hint-placeholder-val="{{ false }}"><figure style="margin:0;display:flex;flex-direction:column;gap:var(--sp-3)"><div class="sidescroll" style="overflow-x:auto;padding:var(--sp-card);border-radius:var(--r-m);background:var(--c-surface-2);box-shadow:var(--shadow-line)"><div style="min-width:1040px;display:flex;flex-direction:column;align-items:center">
+<div style="display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-pill);background:var(--c-surface-2);color:#12100E;font:var(--fw-regular) var(--fs-small)/1 var(--font)"><span style="font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;opacity:.6">{{ p.rootLabel }}</span>{{ p.root }}</div>
+<div style="width:1px;height:16px;background:var(--c-line)"></div>
+<div style="align-self:stretch;display:grid;grid-template-columns:{{ p.tcols }};gap:var(--sp-2);border-top:1px solid var(--c-line)"><sc-for list="{{ p.nodes }}" as="n"><div style="display:flex;flex-direction:column;align-items:stretch"><div style="align-self:center;width:1px;height:16px;background:var(--c-line)"></div><div style="display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-m);background:var(--c-surface);box-shadow:var(--shadow-line)"><span style="font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ n.num }}</span><span style="font:var(--fw-regular) var(--fs-small)/1.2 var(--font);color:var(--c-ink)">{{ n.t }}</span></div><sc-if value="{{ n.hasKids }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--sp-1);margin:var(--sp-2) 0 0 var(--sp-3);padding-left:var(--sp-2);border-left:1px dashed var(--c-line)"><sc-for list="{{ n.kids }}" as="k"><span style="padding:var(--sp-2) var(--sp-2);border-radius:var(--r-s);background:var(--c-fill);font:var(--fw-regular) var(--fs-small)/1.2 var(--font);color:var(--c-ink-2)">{{ k }}</span></sc-for></div></sc-if></div></sc-for></div>
+<sc-if value="{{ p.hasLinks }}" hint-placeholder-val="{{ false }}"><div style="align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-top:var(--sp-card);padding-top:var(--sp-4);border-top:1px solid var(--c-line)"><span style="font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-ink-3);margin-right:var(--sp-2)">CROSS-LINKS</span><sc-for list="{{ p.links }}" as="l"><span style="display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);background:var(--c-fill);font:var(--fw-regular) var(--fs-small)/1.2 var(--font);color:var(--c-ink-2)">{{ l.a }}<span style="color:var(--c-accent)">{{ l.arr }}</span>{{ l.b }}</span></sc-for></div></sc-if>
+</div></div><sc-if value="{{ p.caption }}" hint-placeholder-val="{{ false }}"><figcaption style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ p.caption }}</figcaption></sc-if></figure></sc-if>
+
+<sc-if value="{{ p.isList }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column"><sc-for list="{{ p.items }}" as="it"><div style="display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--sp-4);padding:var(--sp-6) 0;border-top:1px solid var(--c-line)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ it.num }}</span><div style="display:flex;flex-direction:column;gap:var(--sp-2)"><h3 style="margin:0;font:var(--fw-semibold) var(--fs-body)/1.3 var(--font);letter-spacing:-.01em;color:var(--c-ink);text-wrap:pretty">{{ it.title }}</h3><p style="margin:0;max-width:62ch;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ it.text }}</p></div></div></sc-for></div></sc-if>
+
+<sc-if value="{{ p.isPair }}" hint-placeholder-val="{{ false }}"><div class="ppair" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-card)"><sc-for list="{{ p.items }}" as="t"><p style="margin:0;max-width:62ch;font:var(--fw-regular) var(--fs-body)/1.65 var(--font);color:var(--c-ink-2);text-wrap:pretty"><sc-for list="{{ t }}" as="g"><span style="font-weight:{{ g.w }};font-style:{{ g.fs }};color:{{ g.c }}">{{ g.t }}</span></sc-for></p></sc-for></div></sc-if>
+
+<sc-if value="{{ p.isBeforeAfter }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--sp-card)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--sp-card)">
+<div style="display:flex;flex-direction:column;gap:var(--sp-3)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">BEFORE</span><p style="margin:0;max-width:62ch;font:var(--fw-regular) var(--fs-body)/1.65 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ p.before }}</p></div>
+<div style="display:flex;flex-direction:column;gap:var(--sp-3)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">AFTER</span><p style="margin:0;max-width:62ch;font:var(--fw-regular) var(--fs-body)/1.65 var(--font);color:var(--c-ink);text-wrap:pretty">{{ p.after }}</p></div>
+</div>
+<sc-if value="{{ p.metric }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2) var(--sp-5);padding-top:var(--sp-5);border-top:1px solid var(--c-line)"><span style="font:var(--fw-semibold) var(--fs-title-m)/1 var(--font);letter-spacing:-.045em;color:var(--c-accent)">{{ p.metric.v }}</span><span style="font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2)">{{ p.metric.t }}</span></div></sc-if>
+<sc-if value="{{ p.hasStats }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--sp-3);padding-top:var(--sp-4);border-top:1px solid var(--c-line)"><div style="display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-7)"><sc-for list="{{ p.stats }}" as="st"><p style="margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty"><span><span style="font-weight:600;color:var(--c-ink)">{{ st.v }}</span> {{ st.t }}</span><sc-if value="{{ st.tag }}" hint-placeholder-val="{{ false }}"><span style="padding:var(--sp-1) var(--sp-2);border-radius:var(--r-pill);background:var(--c-fill);font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-ink-2)">{{ st.tag }}</span></sc-if></p></sc-for></div><sc-if value="{{ p.impact }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2) var(--sp-4)"><span style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ p.impact.label }}</span><p style="margin:0;font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2);text-wrap:pretty">{{ p.impact.text }}</p></div></sc-if></div></sc-if>
+</div></sc-if>
+
+</div>
+</sc-for>
+</div>
+</sc-for>
+</section>
+</sc-for>
+
+<section class="more rv">
+<div class="eyebrow">MORE CASES</div>
+<div class="pnav" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4)">
+<sc-for list="{{ pn }}" as="n" hint-placeholder-count="2">
+<a class="pn" href="{{ n.href }}" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:var(--sp-4);padding:var(--sp-3);border-radius:var(--r-l);background:var(--c-surface);box-shadow:var(--shadow-line);color:var(--c-ink);transition:box-shadow .3s,transform .3s" style-hover="box-shadow:inset 0 0 0 1px var(--c-accent);transform:translateY(-2px);color:var(--c-ink)">
+<div class="zoom" style="position:relative;aspect-ratio:16/10;border-radius:calc(var(--r-l) - 6px);overflow:hidden;background:var(--c-surface)"><sc-if value="{{ n.card }}" hint-placeholder-val="{{ false }}"><img loading="lazy" src="{{ n.card }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top"></sc-if><sc-if value="{{ n.noCard }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position:absolute;inset:0;background:var(--c-surface-3)"><div style="position:absolute;inset:0;display:grid;grid-template-columns:22% 1fr;gap:var(--sp-3);padding:var(--sp-3);filter:blur(5px);opacity:.85"><div style="border-radius:var(--r-s);background:var(--c-fill)"></div><div style="display:flex;flex-direction:column;gap:var(--sp-3)"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)"><div style="height:34px;border-radius:var(--r-s);background:rgba(143,176,255,.3)"></div><div style="height:34px;border-radius:var(--r-s);background:var(--c-fill)"></div><div style="height:34px;border-radius:var(--r-s);background:var(--c-fill)"></div></div><div style="flex:1;border-radius:var(--r-s);background:linear-gradient(0deg,rgba(143,176,255,.35),rgba(143,176,255,.05))"></div></div></div><span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-pill);background:var(--c-ink);border:1px solid var(--c-line);font:var(--fw-regular) var(--fs-small)/1 var(--font);color:var(--c-surface-2);white-space:nowrap"><svg width="10" height="12" viewBox="0 0 13 15" fill="none" aria-hidden="true"><rect x="1" y="6" width="11" height="8" rx="2" fill="currentColor"></rect><path d="M3.5 6V4a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.4"></path></svg>Available on request</span></div></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:var(--sp-2);min-width:0"><span style="font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-accent)">{{ n.dir }}</span><span style="font:var(--fw-semibold) var(--fs-body)/1.2 var(--font);letter-spacing:-.02em">{{ n.title }}</span><span style="font:var(--fw-semibold) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">{{ n.tag }}</span></div>
+</a>
+</sc-for>
+</div>
+</section>
+<section class="foot rv">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-4);padding-top:var(--sp-card);border-top:1px solid var(--c-line)">
+<a href="{{ homeWork }}" class="btn gh">← All work</a>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3)"><span style="font:var(--fw-regular) var(--fs-body)/1.45 var(--font);color:var(--c-ink-2)">Want the full story?</span><a href="mailto:kalininsergey85@gmail.com" class="btn inv">kalininsergey85@gmail.com</a></div>
+</div>
+<div style="font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.07em;color:var(--c-ink-3)">SERGEY KALININ 2026. ALL RIGHTS RESERVED.</div>
+</section>
+
+<dc-import name="Lightbox" hint-size="0px,0px"></dc-import>
+</main>
+</div>
+
+<sc-if value="{{ showGate }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:var(--sp-6);background:var(--c-surface-2);color:var(--c-ink);overflow:auto">
+<div style="width:100%;max-width:440px;display:flex;flex-direction:column;gap:var(--sp-5);padding:var(--sp-card);border-radius:var(--r-l);background:var(--c-surface);box-shadow:var(--shadow-float)">
+<span style="width:44px;height:44px;border-radius:var(--r-pill);background:var(--c-surface-3);display:flex;align-items:center;justify-content:center;color:var(--c-accent)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></span>
+<div style="display:flex;flex-direction:column;gap:var(--sp-3)"><span style="font:var(--fw-regular) 11.5px/1.4 var(--font);letter-spacing:.07em;color:var(--c-accent)">PRIVATE CASE</span><h1 style="margin:0;font:var(--fw-semibold) clamp(24px,3vw,30px)/1.15 var(--font);letter-spacing:-.035em">This case is password protected</h1><p style="margin:0;font:var(--fw-regular) 15px/1.5 var(--font);color:var(--c-ink-2)">Enter the password I sent you to read the case.</p></div>
+<div style="display:flex;flex-direction:column;gap:var(--sp-2)">
+<input type="password" value="{{ pw }}" onChange="{{ onPw }}" onKeyDown="{{ onPwKey }}" placeholder="Password" autocomplete="current-password" autofocus="" style="width:100%;height:48px;padding:0 var(--sp-4);border-radius:var(--r-m);border:1px solid var(--c-line);outline:0;background:var(--c-surface);color:var(--c-ink);font:var(--fw-regular) var(--fs-body)/1 var(--font)">
+<sc-if value="{{ gateBad }}" hint-placeholder-val="{{ false }}"><span style="font:var(--fw-regular) 13px/1.4 var(--font);color:#B42318">Wrong password. Please try again.</span></sc-if>
+</div>
+<button type="button" onClick="{{ gateGo }}" style="height:48px;border:0;border-radius:var(--r-pill);background:var(--c-ink);color:var(--c-on-dark);font:var(--fw-regular) 15px/1 var(--font);cursor:pointer" style-hover="opacity:.9">Unlock</button>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--c-line);font:var(--fw-regular) var(--fs-small)/1.3 var(--font)"><a href="{{ homeWork }}" style="color:var(--c-ink-2)">← All work</a><a href="mailto:kalininsergey85@gmail.com?subject=BOL%20Archive%20case%20access" style="color:var(--c-accent)">Request access</a></div>
+</div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;cd&quot;,&quot;a&quot;,&quot;c&quot;,&quot;w&quot;],&quot;default&quot;:&quot;cd&quot;,&quot;tsType&quot;:&quot;'a' | 'c'&quot;,&quot;label&quot;:&quot;Theme (A Dark Precision / C Floating &amp; Bold)&quot;},&quot;slug&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;polaris&quot;,&quot;creative&quot;,&quot;system&quot;,&quot;layers&quot;,&quot;search&quot;,&quot;enterprise&quot;],&quot;default&quot;:&quot;polaris&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;label&quot;:&quot;Case&quot;},&quot;mobileVersion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;label&quot;:&quot;Mobile version&quot;},&quot;darkBlocks&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;black&quot;,&quot;graphite&quot;,&quot;navy&quot;,&quot;blue&quot;,&quot;glass&quot;],&quot;default&quot;:&quot;black&quot;,&quot;tsType&quot;:&quot;'black' | 'graphite' | 'navy' | 'blue' | 'glass'&quot;,&quot;label&quot;:&quot;Dark blocks (theme C)&quot;}}">
+class Component extends DCLogic {
+  state = { db: window.CASE_DB || null, pal: false, q: '', sel: 0, pw: '', bad: false, ok: false };
+  inRef = React.createRef();
+  qs(k) { const m = new RegExp('[?&]' + k + '=([^&#]+)').exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
+  theme() { return 'c'; }
+  slug() { const q = this.qs('case'); let s = q || this.props.slug; if (!s) { try { s = localStorage.getItem('pf-last-case'); } catch (e) {} } s = s || this.props.slug || 'polaris'; if (q) { try { localStorage.setItem('pf-last-case', q); } catch (e) {} } return s; }
+  url(slug) { const f = {polaris:'polaris-integration',creative:'creative-template',system:'design-system',layers:'layer-animations',search:'document-search',superdoc:'document-search',bol:'bol-archive',enterprise:'index'}[slug]; return f ? f + '.html' : 'Case Template.dc.html?case=' + slug + '&theme=' + this.theme(); }
+  hrefFor(slug) { const c = this.state.db.cases[slug]; return c.ready ? this.url(slug) : c.legacy; }
+  rich(s) {
+    return String(s || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map(x => x.startsWith('**') ? { t: x.slice(2, -2), w: 600, fs: 'normal', c: 'var(--c-ink)' } : (x.length > 2 && x[0] === '*' && x.endsWith('*')) ? { t: x.slice(1, -1), w: 'inherit', fs: 'italic', c: 'inherit' } : { t: x, w: 'inherit', fs: 'normal', c: 'inherit' });
+  }
+  part(p) {
+    const T = p.type, cap = T.charAt(0).toUpperCase() + T.slice(1), o = { ...p, cls: 'pt pt-' + T };
+    o['is' + cap] = true;
+    if (T === 'statement' || T === 'body') { o.rich = this.rich(p.text); o.maxw = p.narrow ? '28ch' : (T === 'statement' ? '34ch' : '62ch'); o.color = p.ink ? 'var(--c-ink)' : 'var(--c-ink-2)'; o.rline = p.rule ? '1px solid var(--c-line)' : '0'; o.rpad = p.rule ? 'var(--sp-card)' : '0'; }
+    if (T === 'h3') { o.num = p.num || ''; o.rule = p.rule ? '1px solid var(--c-line)' : '0'; o.ruleTop = p.rule ? 'clamp(28px,3vw,40px)' : '0'; }
+    if (T === 'cols') o.ccls = p.three ? 'cols3' : '';
+    if (T === 'cols') o.items = p.items.map(c => ({ ...c, label: c.label || '', title: c.title || '', text: c.text || '', sub: c.sub || null, rich: this.rich(c.text), border: c.accent ? '2px solid var(--c-accent)' : '1px solid var(--c-line)', lc: c.accent ? 'var(--c-accent)' : 'var(--c-ink-3)' }));
+    if (T === 'cards') o.items = p.items.map((c, i) => ({ ...c, rich: this.rich(c.text), arrow: i > 0, bg: c.accent ? 'var(--c-surface-2)' : 'var(--c-surface)', lc: c.accent ? 'var(--c-accent)' : 'var(--c-ink-3)' }));
+    if (T === 'flow') {
+      o.steps = p.steps.map((s, i) => ({ tag: s.tag || '', text: s.text, arrow: i > 0, mnote: p.note && i === (p.loopTo ?? Math.max(p.loopFrom ?? 1, p.steps.length - 2)) ? p.note : '' }));
+      o.hasLanes = !!(p.lanes && p.lanes.length); o.lanes = (p.lanes || []).map(l => ({ ...l, c: l.accent ? 'var(--c-accent)' : 'var(--c-ink-3)' }));
+      o.rowCls = 'flowrow' + (p.small ? ' flow-small' : ''); o.arrW = p.small ? '24px' : '40px';
+      o.pad = 'var(--sp-card)'; o.note = p.note || ''; { const n = o.steps.length, aw = o.arrW, f = p.loopFrom ?? 1, t = p.loopTo ?? Math.max(f, n - 2), w = `((100% - ${n - 1} * ${aw}) / ${n})`; o.loopL = `calc(${w} * ${f + 0.5} + ${aw} * ${f})`; o.loopR = `calc(${w} * ${n - t - 0.5} + ${aw} * ${n - t - 1})`; }
+      o.stepBg = p.plain ? 'var(--c-surface)' : 'var(--c-surface)'; o.stepShadow = p.plain ? 'var(--shadow-line)' : 'var(--shadow-line)';
+      o.stepPad = p.plain ? 'var(--sp-5)' : (p.small ? '16px' : '20px 22px'); o.minH = p.plain ? '0' : (p.small ? '132px' : '130px');
+      o.stepFont = p.plain ? '400 15px/1.5' : (p.small ? '600 15px/1.35' : '600 clamp(15px,1.3vw,21px)/1.3');
+    }
+    if (T === 'gallery') { o.wfc = p.wf ? 'wf' : ''; o.fr = 'var(--r-m)'; o.fbg = p.bare ? 'transparent' : 'var(--c-surface)'; o.fsh = p.bare ? 'none' : 'var(--shadow-line)'; o.fpad = p.bare ? '0' : 'var(--sp-card)'; o.ir = p.bare ? 'var(--r-m)' : '8px'; if (p.radius) { o.ir = p.radius; o.fr = p.radius; } o.irv = p.radius || 'var(--r-m)'; }
+    if (T === 'profile') o.goals = p.goals.map(g => this.rich(g));
+    if (T === 'image') { o.pad = 'var(--sp-card)'; o.bg = p.padded ? 'var(--c-surface-2)' : 'var(--c-surface)'; o.ibg = p.light ? 'var(--c-surface-2)' : 'transparent'; o.ipad = p.inset ? 'clamp(12px,2vw,28px)' : '0'; o.heads = p.heads || []; o.hasHeads = !!(p.heads && p.heads.length); o.hcols = 'repeat(' + ((p.heads || []).length || 1) + ',minmax(0,1fr))'; o.more = p.more || null; o.shadow = p.cover ? 'var(--shadow-media)' : '0 0 0 0 transparent'; o.vt = p.cover ? 'cover-' + this.slug() : 'none'; o.caption = p.caption || ''; o.ring = 'var(--shadow-line)'; o.ir = '8px'; o.fcls = p.padded ? '' : 'ifr'; o.wfc = p.wf ? 'wf' : ''; if (p.bare) { o.pad = '0'; o.bg = 'transparent'; o.ring = '0 0 0 0 transparent'; o.ir = 'var(--r-m)'; } o.fr = 'var(--r-m)'; o.irv = 'var(--r-m)'; if (p.radius) { o.ir = p.radius; o.fr = p.radius; o.irv = p.radius; } }
+    if (T === 'gallery') { const n = p.cols || 1; o.grid = 'repeat(' + n + ',minmax(0,1fr))'; o.group = p.group || (p.items.length > 1 ? 'g' + Math.random().toString(36).slice(2, 6) : '1'); o.items = p.items.map(im => ({ ...im, step: im.step || '', caption: im.capIn ? '' : (im.caption || ''), capIn: im.capIn ? im.caption : '' })); o.caption = p.caption || ''; o.gap = p.items.some(im => im.caption || im.step) ? 'var(--sp-block) var(--sp-4)' : 'var(--sp-4)'; if (p.stack) { o.isStack = true; o.isGallery = false; } }
+    if (T === 'video') { o.caption = p.caption || ''; o.poster = p.poster || ''; }
+    if (T === 'quote') o.by = p.by || '';
+    if (T === 'beforeAfter') { o.metric = p.metric || null; o.hasStats = !!(p.stats || p.impact); o.stats = (p.stats || []).map(s => ({ ...s, tag: s.tag || '' })); o.impact = p.impact || null; }
+    if (T === 'metrics') { o.items = p.items.map(m => ({ ...m, tag: m.tag || '' })); o.mpad = p.plain ? '16px 0 0' : 'var(--sp-card)'; o.mbg = p.plain ? 'transparent' : 'var(--c-surface)'; o.msh = p.plain ? 'none' : 'var(--shadow-line)'; o.mbt = p.plain ? '1px solid var(--c-line)' : '0'; o.mr = p.plain ? '0' : 'var(--r-l)'; }
+    if (T === 'locked') o.text = p.text || '';
+    if (T === 'eyebrow') o.ec = p.accent ? 'var(--c-accent)' : 'var(--c-ink-3)';
+    if (T === 'options') o.rows = p.rows.map(r => ({ ...r, lc: r.selected ? 'var(--c-accent)' : 'var(--c-ink-3)', bg: r.selected ? 'var(--c-fill)' : 'transparent', tc: r.selected ? 'var(--c-ink)' : 'var(--c-ink-2)' }));
+    if (T === 'table') { const n = p.head.length; o.tcols = Array.from({ length: n }, () => 'minmax(0,1fr)').join(' 24px '); o.thead = p.head.flatMap((h, i) => i ? [{ t: '→', arr: true }, { t: h }] : [{ t: h }]); o.trows = p.rows.map(r => ({ cells: r.flatMap((t, i) => i ? [{ t: '', arr: true }, { t, last: i === n - 1 }] : [{ t }]).map(x => ({ ...x, c: x.last ? 'var(--c-accent)' : 'var(--c-ink)', f: x.last ? "600 var(--fs-label)/1.4 var(--font)" : "400 15px/1.45 'Hanken Grotesk',sans-serif", ls: x.last ? '.07em' : '0', tt: x.last ? 'uppercase' : 'none' })) })); }
+    if (T === 'split') { o.rich = this.rich(p.text); o.paras = (Array.isArray(p.text) ? p.text : [p.text]).map(t => ({ g: this.rich(t) })); o.salign = p.fill ? 'stretch' : 'start'; o.fh = p.fill ? '100%' : 'auto'; o.pos = p.pos || 'center'; o.fcls = p.fill ? 'sfill' : ''; o.ipos = p.fill ? 'absolute' : 'static'; o.fmin = p.fill ? '280px' : '0'; o.eyebrow = p.eyebrow || ''; o.caption = p.caption || ''; o.title = p.title || ''; o.ipad = p.padded ? 'var(--sp-card)' : '0'; o.ibg = p.padded ? 'var(--c-surface-2)' : 'transparent'; o.iir = p.padded ? '8px' : 'var(--r-m)'; }
+    if (T === 'results') { o.bar = (p.cover.value || 0) + '%'; o.tgt = (p.cover.target || 0) + '%'; o.groups = p.groups.map(g => ({ ...g, items: g.items.map(it => typeof it === 'string' ? { t: it, tag: '' } : it) })); o.limits = p.limits || []; }
+    if (T === 'bars') { const mx = Math.max(...p.items.map(b => b.v)); o.items = p.items.map(b => ({ ...b, w: (b.v / mx * 100) + '%', fill: b.bad ? 'var(--c-ink-3)' : 'var(--c-accent)', lc: b.accent ? 'var(--c-ink)' : 'var(--c-ink-2)' })); }
+    if (T === 'timeline') o.items = p.items.map(it => ({ ...it, dot: it.active ? 'var(--c-accent)' : 'var(--c-ink)', lc: it.active ? 'var(--c-accent)' : 'var(--c-ink-3)' }));
+    if (T === 'states') o.nodes = p.states.map((t, i) => ({ t, num: String(i + 1).padStart(2, '0'), edge: i > 0, f: i > 0 ? p.edges[i - 1].f : '', b: i > 0 ? (p.edges[i - 1].b || '') : '' }));
+    if (T === 'tree') { o.tcols = 'repeat(' + p.nodes.length + ',minmax(0,1fr))'; o.links = (p.links || []).map(l => ({ a: l[0], b: l[1], arr: '↔' })); o.hasLinks = o.links.length > 0; }
+    if (T === 'tree') o.nodes = p.nodes.map((n, i) => ({ ...n, num: String(i + 1).padStart(2, '0'), kids: n.kids || [], hasKids: !!(n.kids && n.kids.length) }));
+    if (T === 'list') o.items = p.items.map((it, i) => ({ ...it, num: String(i + 1).padStart(2, '0') }));
+    if (T === 'pair') o.items = p.items.map(t => this.rich(t));
+    return o;
+  }
+  build() {
+    const db = this.state.db; if (!db) return null;
+    if (this._built && this._builtFor === this.slug()) return this._built;
+    const c = db.cases[this.slug()] || db.cases.polaris;
+    let n = 0;
+    const sections = c.sections.map((s, i) => {
+      const rows = (s.rows || [{ parts: s.parts }]).map(r => ({ cls: 'row' + (r.wide ? ' wide' : ''), parts: r.parts.map(p => this.part(p)) }));
+      const numbered = !!(s.label && s.nav);
+      return { id: s.id || 's' + i, label: s.label || '', num: numbered ? String(++n).padStart(2, '0') : '', cls: 'sec rv l-' + (s.layout || 'sec') + (i % 2 ? ' band' : ''), rows, nav: s.nav };
+    });
+    const toc = sections.filter(s => s.nav).map(s => ({ id: s.id, nav: s.nav }));
+    const live = db.order.filter(k => !db.cases[k].locked), i = live.indexOf(this.slug());
+    const mk = (k, dir) => ({ ...db.cases[k], noCard: !db.cases[k].card, dir, href: this.hrefFor(k), tag: db.cases[k].tag.toUpperCase() });
+    const pn = i < 0 ? [mk(live[live.length - 1], '← PREVIOUS'), mk(live[0], 'NEXT →')] : [mk(live[(i - 1 + live.length) % live.length], '← PREVIOUS'), mk(live[(i + 1) % live.length], 'NEXT →')];
+    this._builtFor = this.slug();
+    this._built = { c, sections, toc, pn };
+    return this._built;
+  }
+  items() { return []; }
+  copy() {
+    const v = 'kalininsergey85@gmail.com';
+    const fb = () => { const t = document.createElement('textarea'); t.value = v; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); };
+    try { navigator.clipboard.writeText(v).catch(fb); } catch (e) { fb(); }
+  }
+  home() { return 'index.html'; }
+  list() { const q = this.state.q.trim().toLowerCase(); return this.items().filter(i => !q || (i.t + ' ' + i.k).toLowerCase().includes(q)); }
+  open = () => this.setState({ pal: true, q: '', sel: 0 });
+  close = () => this.setState({ pal: false });
+  go(i) {
+    this.close();
+    if (i.act === 'copy') return this.copy();
+    if (i.href[0] === '#') { const el = document.querySelector(i.href); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' }); return; }
+    if (/^https?:/.test(i.href)) window.open(i.href, '_blank', 'noopener'); else location.href = i.href;
+  }
+  onKey = (e) => {
+    const L = this.list();
+    if (e.key === 'ArrowDown') { e.preventDefault(); this.setState(s => ({ sel: Math.min(s.sel + 1, L.length - 1) })); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState(s => ({ sel: Math.max(s.sel - 1, 0) })); }
+    else if (e.key === 'Enter' && L[this.state.sel]) this.go(L[this.state.sel]);
+  };
+  _key = (e) => {
+    const tag = (e.target && e.target.tagName) || ''; const typing = /INPUT|TEXTAREA/.test(tag) || (e.target && e.target.isContentEditable);
+    if (((e.metaKey || e.ctrlKey) && (e.key || '').toLowerCase() === 'k') || (e.code === 'KeyK' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing && !this.state.pal)) { e.preventDefault(); e.stopPropagation(); this.state.pal ? this.close() : this.open(); }
+    else if (e.key === 'Escape' && this.state.pal) this.close();
+  };
+  _theme() { const db = this.state.db, c = db && db.cases[this.slug()]; if (c) document.title = c.title + ' — Sergey Kalinin'; }
+  _reveal() {
+    const els = document.querySelectorAll('.rv:not(.in)');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    this._io = this._io || new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); this._io.unobserve(x.target); } }), { threshold: 0.04 });
+    els.forEach(e => this._io.observe(e));
+  }
+  _tick() {
+    const b = this.build(); if (!b) return;
+    const line = Math.max(120, window.innerHeight * 0.3); let cur = b.toc[0] && b.toc[0].id;
+    b.toc.forEach(t => { const el = document.getElementById(t.id); if (el && el.getBoundingClientRect().top <= line) cur = t.id; });
+    if (cur !== this._cur) { this._cur = cur; document.querySelectorAll('.toc').forEach(a => a.classList.toggle('on', a.dataset.toc === cur)); }
+  }
+  _mob() {
+    const on = !!this.props.mobileVersion && !/[?&]mframe=1/.test(location.search) && window.name !== '__mframe';
+    let o = document.getElementById('__mobile');
+    if (on && !o) {
+      o = document.createElement('div'); o.id = '__mobile';
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#221E1A;display:flex;align-items:center;justify-content:center;padding:24px';
+      const f = document.createElement('iframe'); f.name = '__mframe'; const u = new URL(location.href); u.searchParams.set('mframe', '1'); f.src = u.href;
+      f.style.cssText = 'width:390px;height:min(844px,100%);border:0;border-radius:0;background:#12100E;box-shadow:none';
+      o.appendChild(f); document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
+    } else if (!on && o) { o.remove(); document.documentElement.style.overflow = ''; }
+  }
+  componentDidMount() {
+    // Thin frame for opaque screenshots, so grey product UI does not melt into the bluish bands.
+    const frame = (i) => {
+      if (!i || i.tagName !== 'IMG' || !i.matches('main img[data-lb]') || /\.svg($|\?)|-hero|cover|la-validation/i.test(i.src) || !i.naturalWidth) return;
+      let opaque = parseFloat(getComputedStyle(i).paddingTop) === 0;
+      try {
+        const c = document.createElement('canvas'); c.width = c.height = 32;
+        const x = c.getContext('2d'); x.drawImage(i, 0, 0, 32, 32);
+        opaque = opaque && [[0,0],[31,0],[0,31],[31,31]].every(([a,b]) => x.getImageData(a,b,1,1).data[3] > 250);
+      } catch (e) {}
+      i.classList.toggle('shot', opaque);
+    };
+    this._frame = (e) => frame(e.target);
+    document.addEventListener('load', this._frame, true);
+    document.querySelectorAll('main img[data-lb]').forEach((i) => { if (i.complete) frame(i); });
+    this._mob(); this._theme(); 
+    if (!this.state.db) {
+      const s = document.createElement('script'); s.src = new URL('cases-data.js?v=' + Date.now(), location.href).href;
+      const done = () => { if (window.CASE_DB) { clearInterval(this._poll); this.setState({ db: window.CASE_DB }); } };
+      s.onload = done; document.head.appendChild(s); this._poll = setInterval(done, 100);
+    }
+    this._reveal(); this._iv = setInterval(() => { this._tick(); const h = window.innerHeight; document.querySelectorAll('.rv:not(.in)').forEach(e => { const r = e.getBoundingClientRect(); if (r.top < h && r.bottom > 0) e.classList.add('in'); }); }, 150);
+  }
+  componentDidUpdate(p, s) { this._mob(); this._theme(); this._reveal(); if (this.state.pal && !s.pal && this.inRef.current) this.inRef.current.focus(); }
+  componentWillUnmount() { document.removeEventListener('load', this._frame, true); window.removeEventListener('keydown', this._key, true); clearInterval(this._iv); clearInterval(this._poll); if (this._io) this._io.disconnect(); const o = document.getElementById('__mobile'); if (o) o.remove(); }
+  gateKey() { return 'pf-ok-' + this.slug(); }
+  gateNeeded() { const db = this.state.db, c = db && db.cases[this.slug()]; if (!c || !c.pass || this.state.ok) return false; try { if (sessionStorage.getItem(this.gateKey()) === c.pass) return false; } catch (e) {} return true; }
+  sha(str) { const sub = window.crypto && window.crypto.subtle; if (!sub) return Promise.resolve(''); return sub.digest('SHA-256', new TextEncoder().encode(str)).then(b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('')); }
+  gateGo = () => { const db = this.state.db, c = db && db.cases[this.slug()]; if (!c || !c.pass) return; this.sha('pf:' + this.slug() + ':' + this.state.pw).then(h => { if (h && h === c.pass) { try { sessionStorage.setItem(this.gateKey(), c.pass); } catch (e) {} this.setState({ ok: true, bad: false, pw: '' }); } else this.setState({ bad: true }); }); };
+  onPw = e => this.setState({ pw: e.target.value, bad: false });
+  onPwKey = e => { if (e.key === 'Enter') { e.preventDefault(); this.gateGo(); } };
+  renderVals() {
+    const b = this.build(), db = this.state.db, t = this.theme(), home = this.home();
+    const L = this.list(), c = b ? b.c : null;
+    return {
+      isC: t === 'c' || t === 'cd', home, homeWork: home + '#work', homeContact: home + '#contact',
+      hero: c ? c.hero : { title: '', lead: '', meta: [] }, initials: 'SK',
+      titleUpper: c ? c.title.toUpperCase() : '', tagUpper: c ? c.tag.toUpperCase() : '',
+      sections: b ? b.sections : [], toc: b ? b.toc : [], pn: b ? b.pn : [],
+      caseList: db ? db.order.map(k => { const x = db.cases[k], cur = k === this.slug(); return { title: x.title, href: this.hrefFor(k), badge: (x.locked || x.pass) ? 'LOCKED' : (cur ? '●' : ''), color: cur ? 'var(--c-ink)' : 'var(--c-ink-2)', bg: cur ? 'var(--toc-on)' : 'transparent' }; }) : [],
+      pal: this.state.pal, q: this.state.q, inRef: this.inRef, showGate: this.gateNeeded(), gateBad: this.state.bad, pw: this.state.pw, onPw: this.onPw, onPwKey: this.onPwKey, gateGo: this.gateGo,
+      results: L.map((i, n) => ({ ...i, bg: n === this.state.sel ? 'var(--pal-sel)' : 'transparent', fg: n === this.state.sel ? 'var(--pal-sel-ink)' : 'var(--pal-ink)', go: () => this.go(i), hover: () => this.setState({ sel: n }) })),
+      onQ: e => this.setState({ q: e.target.value, sel: 0 }), onKey: this.onKey,
+      openPal: this.open, closePal: this.close, stop: e => e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Shared components — used by the home page, the case study and the style guide */
+.container,.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--sp-gutter)}
+.eyebrow{font:var(--fw-semibold) var(--fs-label)/1.4 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--c-ink-3)}
+.eyebrow.is-accent{color:var(--c-accent)}
+
+/* header */
+.bar{position:sticky;top:var(--sp-3);z-index:30;margin:var(--sp-3) auto 0;width:calc(100% - 2 * var(--sp-4));max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-6);border-radius:var(--r-pill);background:var(--c-surface);box-shadow:var(--shadow-float)}
+.bar .lg{font:var(--fw-bold) var(--fs-small)/1 var(--font);letter-spacing:.04em}
+.bar nav{display:flex;gap:var(--sp-6);font:var(--fw-regular) var(--fs-small)/1 var(--font);color:var(--c-ink-2)}
+.bar nav a{color:inherit;text-decoration:none}
+.bar nav a.on{color:var(--c-ink);font-weight:var(--fw-semibold)}
+@media (max-width:900px){.bar nav{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:var(--sp-3);min-height:44px;padding:var(--sp-2) var(--sp-5);border-radius:var(--r-pill);background:var(--c-ink);color:var(--c-on-dark);font:var(--fw-semibold) var(--fs-small)/1 var(--font);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-float);color:var(--c-on-dark)}
+.btn.gh,.btn.gh:hover{background:var(--c-surface);color:var(--c-ink);box-shadow:var(--shadow-line)}
+.btn.inv,.btn.inv:hover{background:var(--c-surface);color:var(--c-ink)}
+.bd{width:24px;height:24px;border-radius:var(--r-pill);background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
+.bd svg{width:12px;height:12px}
+.btn.gh .bd,.btn.inv .bd,.ct .btn .bd{background:var(--c-ink);color:var(--c-on-dark)}
+
+/* cards, tags */
+.card{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-card);border-radius:var(--r-m);background:var(--c-surface);box-shadow:var(--shadow-line)}
+.card-sm{padding:var(--sp-5)}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-pill);background:var(--c-surface-3);font:var(--fw-regular) var(--fs-label)/1 var(--font);letter-spacing:.07em;color:var(--c-ink)}
+.tag.is-accent{color:var(--c-accent-strong)}
+
+/* work card */
+.wcard{position:relative;display:flex;flex-direction:column;gap:var(--sp-6);min-height:440px;padding:var(--sp-card);border-radius:var(--r-l);background:var(--c-surface-2);box-shadow:var(--shadow-line);overflow:hidden;color:var(--c-ink);text-decoration:none}
+.wcard-head{display:flex;justify-content:space-between;gap:var(--sp-4)}
+.wcard-copy{display:flex;flex-direction:column;gap:var(--sp-3)}
+.card-title{font:var(--fw-semibold) var(--fs-title-s)/1.15 var(--font);letter-spacing:-.03em}
+.card-text{max-width:44ch;font:var(--fw-regular) var(--fs-body)/1.5 var(--font);color:var(--c-ink-2)}
+.wcard .ar{width:44px;height:44px;flex:none;border-radius:var(--r-pill);background:var(--c-ink);color:var(--c-on-dark);display:flex;align-items:center;justify-content:center;font:var(--fw-regular) var(--fs-body)/1 var(--font);}
+.wcard{transition:translate .2s ease,box-shadow .2s ease}
+.wcard:hover,.wcard:focus-visible{translate:0 -2px;box-shadow:var(--shadow-line),var(--shadow-float)}
+.wcard .fl{position:relative;margin-top:auto;border:2px solid var(--c-surface);border-radius:var(--r-m);overflow:hidden;background:var(--c-surface-3);isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);box-shadow:var(--shadow-media)}
+
+/* stat */
+.stat-v{font:var(--fw-bold) var(--fs-title-m)/1 var(--font);letter-spacing:-.04em;color:var(--c-accent)}
+.sc-host:has(> .bar){display:contents}
+.btn,.bar .lg{white-space:nowrap}
+@media (max-width:480px){.bar{padding-left:var(--sp-4)}.bar .lg{font-size:var(--fs-label)}}
+
+/* phone and small tablet: one column, every work card built the same way */
+@media (max-width:900px){.wcard{min-height:0}.wcard .fl{aspect-ratio:16/10!important}}
+
+/* contacts popover under "Get in touch" */
+button.btn{border:0;cursor:pointer}
+.pop{position:fixed;inset:auto;top:calc(var(--sp-9) + var(--sp-6));right:max(var(--sp-4),calc((100% - 1120px) / 2));margin:0;width:min(340px,calc(100% - 2 * var(--sp-4)));padding:var(--sp-2) var(--sp-5);border:0;border-radius:var(--r-m);background:var(--c-surface);color:var(--c-ink);box-shadow:var(--shadow-line),var(--shadow-float);font:var(--fw-regular) var(--fs-small)/1.4 var(--font)}
+.pop .pop-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:52px;color:var(--c-ink);text-decoration:none}
+.pop .pop-row+.pop-row{border-top:1px solid var(--c-line)}
+.pop .pop-row a{color:var(--c-ink);text-decoration:none;overflow-wrap:anywhere}
+.pop-copy{flex:none;min-height:32px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);background:var(--c-surface-3);color:var(--c-ink);font:var(--fw-semibold) var(--fs-label)/1 var(--font);cursor:pointer}
+
+/* phone menu: replaces the inline nav below 900px */
+.bar-end{display:flex;align-items:center;gap:var(--sp-2)}
+.menu-btn{display:none;width:44px;height:44px;flex:none;align-items:center;justify-content:center;padding:0;border:0;border-radius:var(--r-pill);background:var(--c-surface);color:var(--c-ink);box-shadow:var(--shadow-line);cursor:pointer}
+@media (max-width:900px){.menu-btn{display:inline-flex}}
+@media (max-width:380px){.bar{gap:var(--sp-2)}.bar .lg{font-size:11px;letter-spacing:0}.bar .btn{padding-left:var(--sp-3);padding-right:var(--sp-3)}}
+@media (max-width:340px){.bar .lg-more{display:none}}
+/* phone: "Get in touch" is as quiet as the menu button next to it */
+@media (max-width:900px){.bar .btn,.bar .btn:hover{background:var(--c-surface);color:var(--c-ink);box-shadow:var(--shadow-line)}}
